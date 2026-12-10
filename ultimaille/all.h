@@ -43,3 +43,6 @@
 #include <stlbfgs.h>
 #include <OpenNL_psm/OpenNL_psm.h>
 
+#include <cgls/least_squares.h>
+#include <cgls/reorder.h>
+
