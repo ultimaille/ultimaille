@@ -60,7 +60,14 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(stlbfgs)
 
-target_link_libraries(ultimaille PUBLIC zlib stlbfgs OpenNL_psm $<$<BOOL:${OpenMP_CXX_FOUND}>:OpenMP::OpenMP_CXX>)
+FetchContent_Declare(
+  cgls
+  GIT_REPOSITORY https://github.com/ssloy/cgls
+  GIT_TAG        master
+)
+FetchContent_MakeAvailable(cgls)
+
+target_link_libraries(ultimaille PUBLIC zlib stlbfgs OpenNL_psm cgls::cgls $<$<BOOL:${OpenMP_CXX_FOUND}>:OpenMP::OpenMP_CXX>)
 set_target_properties(ultimaille PROPERTIES SOVERSION 1.0)
 
 add_subdirectory(sandpit)
