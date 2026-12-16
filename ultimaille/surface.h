@@ -111,7 +111,7 @@ namespace UM {
         std::vector<int> offset = { 0 };
         Polygons() = default;
 
-        int create_facets(const int n, const int size);
+        int create_facets(const int nfacets, const int size_of_each_facet);
         void delete_facets(const std::vector<bool>& to_kill);
 
         int nfacets()  const;
