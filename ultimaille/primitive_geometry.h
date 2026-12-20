@@ -89,6 +89,7 @@ namespace UM {
         inline double length2() const;
         inline double length() const;
         inline Segment2 xy() const;
+        inline vec3 bary_verts() const;
         inline double bary_coords(const vec3 &P) const;
         inline vec3 nearest_point(const vec3 &P) const;
 
@@ -240,6 +241,10 @@ namespace UM {
     inline double Segment3::length2() const { return (b - a).norm2(); }
     inline double Segment3::length() const { return (b - a).norm(); }
     inline Segment2 Segment3::xy() const { return Segment2 (vec2(a.x, a.y),vec2(b.x, b.y)); }
+
+    inline vec3 Segment3::bary_verts() const {
+        return (v[0] + v[1]) / 2;
+    }
 
     inline double Segment3::bary_coords(const vec3 &P) const {
         if (length2() < 1e-15) return 0.5;
