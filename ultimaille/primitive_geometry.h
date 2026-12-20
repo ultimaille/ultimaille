@@ -243,7 +243,7 @@ namespace UM {
     inline Segment2 Segment3::xy() const { return Segment2 (vec2(a.x, a.y),vec2(b.x, b.y)); }
 
     inline vec3 Segment3::bary_verts() const {
-        return (v[0] + v[1]) / 2;
+        return (a+b) / 2;
     }
 
     inline double Segment3::bary_coords(const vec3 &P) const {
